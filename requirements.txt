@@ -1,0 +1,8 @@
+crewai[google-genai]==1.15.56
+streamlit==1.69.0
+tavily-python==0.8.5
+folium==1.0.0
+streamlit-folium==0.29.0
+requests==2.34.2
+pydantic>=2.11
+pytest==9.2.0
