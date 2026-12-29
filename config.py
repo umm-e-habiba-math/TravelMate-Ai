@@ -52,10 +52,10 @@ def model_name() -> str:
     """Return the model name without any provider prefix."""
     sync_secrets()
 
-    raw = get_secret("GEMINI_MODEL", "gemini-3.8-flash")
+    raw = get_secret("GEMINI_MODEL", "gemini-3.5-flash")
     name = raw.split("/")[-1].strip()
 
-    return name or "gemini-3.8-flash"
+    return name or "gemini-3.5-flash"
 
 
 sync_secrets()
