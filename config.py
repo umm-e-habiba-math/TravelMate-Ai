@@ -1,4 +1,3 @@
-
 """Central, server-side configuration. Secret values are never hardcoded or logged."""
 
 import os
@@ -50,27 +49,16 @@ def status() -> dict:
 
 
 def model_name() -> str:
-    """Return exactly one Gemini provider prefix."""
+    """Return the model name without any provider prefix."""
     sync_secrets()
 
-    raw = get_secret(
-        "GEMINI_MODEL",
-        "gemini-3.8-flash"
-    )
+    raw = get_secret("GEMINI_MODEL", "gemini-3.8-flash")
+    name = raw.split("/")[-1].strip()
 
-    raw = raw.strip()
+    return name or "gemini-3.8-flash"
 
-    # Remove repeated provider prefixes.
-    while raw.startswith("gemini/"):
-        raw = raw[len("gemini/"):]
 
-    if raw.startswith("models/"):
-        raw = raw[len("models/"):]
-
-    if not raw:
-        raw = "gemini-3.8-flash"
-
-    return f"gemini/{raw}"
+sync_secrets()
 
 
 sync_secrets()
